@@ -1,3 +1,4 @@
+print("version 3")
 #roygbv
 dico = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
 
@@ -22,7 +23,9 @@ def parcourir(programme):
             
         else : 
             print("Caractère non reconnu")
-            print()
+            print("tour : ", compteur_tours  )
+            print("caractère actuel : ", actuel)
+            print("nouveau caractère : ", c)
         compteur_tours += 1
 
     parcourir.distance = distance
