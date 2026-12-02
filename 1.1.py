@@ -23,6 +23,7 @@ def compter_occurences(liste):
 def clean_liste(liste_originelle):
     liste_occurences = compter_occurences(liste_originelle)
     clean_liste.liste_occurences = liste_occurences
+    return(liste_occurences.sort(key=lambda x: x[0], reverse=True))
 
 # Je change des trucs
 
