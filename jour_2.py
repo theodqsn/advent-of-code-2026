@@ -9,6 +9,7 @@ def lire_fichier(path) :
 def parcourir(programme): 
     distance = 0
     actuel = 'r'
+    compteur_tours = 0
     for c in programme : 
         if c in dico.keys() : 
             nouvelle_position = dico[c]
@@ -18,6 +19,11 @@ def parcourir(programme):
             else : 
                 distance += (nouvelle_position - actuelle_position) % 6
             actuel = c
+            
         else : 
             print("Caractère non reconnu")
-    return(distance)
+            print()
+        compteur_tours += 1
+
+    parcourir.distance = distance
+    parcourir.compteur_tours = compteur_tours
