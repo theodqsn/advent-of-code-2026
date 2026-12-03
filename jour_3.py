@@ -1,4 +1,4 @@
-print("version 4 partie 2")
+print("version 5 partie 2")
 
 def extraire_input(input):
     with open(input, 'r') as f:
@@ -19,6 +19,8 @@ def validation_carre(origine, longueur, carte) :
         return True
     else :
         return False
+
+    
 def check_total(carte) : 
     compteur = 0
     for longueur in range(1, len(carte)):
@@ -31,6 +33,17 @@ def check_total(carte) :
 def hauteur(x,y, base):
     #permet de différencier les carrés
     return x*base + y
+
+def check_coor_legit(A, B, C, D, base_x, base_y) :
+    if A[0] < 0 or A[0] >= base_x or A[1] < 0 or A[1] >= base_y :
+        return False
+    if B[0] < 0 or B[0] >= base_x or B[1] < 0 or B[1] >= base_y :
+        return False
+    if C[0] < 0 or C[0] >= base_x or C[1] < 0 or C[1] >= base_y :
+        return False
+    if D[0] < 0 or D[0] >= base_x or D[1] < 0 or D[1] >= base_y :
+        return False
+    return True
 
 import numpy as np
 def validation_carre_rot(origine, candidat, carte, debug = False) : 
@@ -81,9 +94,10 @@ def validation_carre_rot(origine, candidat, carte, debug = False) :
     if h_a > h_b or h_a > h_c or h_a > h_d or h_b > h_c or h_b > h_d:
         return False
     else :
-        if carte[coor_A[0]][coor_A[1]] == '#' and carte[coor_B[0]][coor_B[1]] == '#' and carte[coor_C[0]][coor_C[1]] == '#' and carte[coor_D[0]][coor_D[1]] == '#':
-            print([origine, candidat])
-            return True
+        if check_coor_legit(coor_A, coor_B, coor_C, coor_D, len(carte), len(carte[0])) :
+            if carte[coor_A[0]][coor_A[1]] == '#' and carte[coor_B[0]][coor_B[1]] == '#' and carte[coor_C[0]][coor_C[1]] == '#' and carte[coor_D[0]][coor_D[1]] == '#':
+                print([origine, candidat])
+                return True
         else :
             return False
 
