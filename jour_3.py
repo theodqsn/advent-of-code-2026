@@ -1,4 +1,4 @@
-print("version 2 partie 2")
+print("version 3 partie 2")
 
 def extraire_input(input):
     with open(input, 'r') as f:
@@ -60,6 +60,10 @@ def validation_carre_rot(origine, candidat, carte, debug = False) :
     else :
         coor_D = coor_D_candidat_2
         h_d = h_d_2
+
+    h_a = hauteur(coor_A[0], coor_A[1], len(carte))
+    h_b = hauteur(coor_B[0], coor_B[1], len(carte))
+
     if debug :
         print("origine : ", origine)
         print("candidat : ", candidat)
@@ -73,9 +77,6 @@ def validation_carre_rot(origine, candidat, carte, debug = False) :
         print("h_d : ", h_d)
         print("v_base : ", v_base)
         print("v_orth : ", v_orth)
-
-    h_a = hauteur(coor_A[0], coor_A[1], len(carte))
-    h_b = hauteur(coor_B[0], coor_B[1], len(carte))
 
     if h_a < h_b or h_a < h_c or h_a < h_d or h_b < h_c or h_b < h_d:
         return False
