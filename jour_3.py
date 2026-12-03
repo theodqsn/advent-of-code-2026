@@ -48,9 +48,9 @@ def validation_carre_rot(origine, candidat, carte, debug = False) :
     h_c_2 = hauteur(coor_C_candidat_2[0], coor_C_candidat_2[1], len(carte))
     h_d_1 = hauteur(coor_D_candidat_1[0], coor_D_candidat_1[1], len(carte))
     h_d_2 = hauteur(coor_D_candidat_2[0], coor_D_candidat_2[1], len(carte))
-    if h_c_1 < h_c_2 :
+    if h_c_1 > h_c_2 :
         coor_C = coor_C_candidat_1
-        h_c > h_c_1
+        h_c = h_c_1
     else :
         coor_C = coor_C_candidat_2
         h_c = h_c_2
