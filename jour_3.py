@@ -78,7 +78,7 @@ def validation_carre_rot(origine, candidat, carte, debug = False) :
         print("v_base : ", v_base)
         print("v_orth : ", v_orth)
 
-    if h_a < h_b or h_a < h_c or h_a < h_d or h_b < h_c or h_b < h_d:
+    if h_a > h_b or h_a > h_c or h_a > h_d or h_b > h_c or h_b > h_d:
         return False
     else :
         if carte[coor_A[0]][coor_A[1]] == '#' and carte[coor_B[0]][coor_B[1]] == '#' and carte[coor_C[0]][coor_C[1]] == '#' and carte[coor_D[0]][coor_D[1]] == '#':
