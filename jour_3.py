@@ -1,3 +1,5 @@
+print("version 2")
+
 def extraire_input(input):
     with open(input, 'r') as f:
         lignes = f.readlines()
@@ -13,6 +15,7 @@ def validation_carre(origine, longueur, carte) :
     C = carte[x_1][y_0]
     D = carte[x_1][y_1]
     if A == B == C == D== '#' :
+        print([origine, longueur])
         return True
     else :
         return False
