@@ -33,7 +33,7 @@ def hauteur(x,y, base):
     return x*base + y
 
 import numpy as np
-def validation_carre_rot(origine, candidat, carte) : 
+def validation_carre_rot(origine, candidat, carte, debug = False) : 
     # origine est le plus bas
     # candidat est le deuxieme plus bas
     v_base  = np.array(candidat) - np.array(origine)
@@ -60,6 +60,19 @@ def validation_carre_rot(origine, candidat, carte) :
     else :
         coor_D = coor_D_candidat_2
         h_d = h_d_2
+    if debug :
+        print("origine : ", origine)
+        print("candidat : ", candidat)
+        print("coor_A : ", coor_A)
+        print("coor_B : ", coor_B)
+        print("coor_C : ", coor_C)
+        print("coor_D : ", coor_D)
+        print("h_a : ", h_a)
+        print("h_b : ", h_b)
+        print("h_c : ", h_c)
+        print("h_d : ", h_d)
+        print("v_base : ", v_base)
+        print("v_orth : ", v_orth)
 
     h_a = hauteur(coor_A[0], coor_A[1], len(carte))
     h_b = hauteur(coor_B[0], coor_B[1], len(carte))
