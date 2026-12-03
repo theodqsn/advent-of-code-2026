@@ -1,4 +1,4 @@
-print("version 1 partie 2")
+print("version 2 partie 2")
 
 def extraire_input(input):
     with open(input, 'r') as f:
