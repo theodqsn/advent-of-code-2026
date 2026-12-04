@@ -1,4 +1,4 @@
-print(" partie 1 version 5")
+print(" partie 1 version 6")
 debug_general = True
 
 def extraire_input(input):
