@@ -48,6 +48,7 @@ def possibilite_suivante(lettres):
             for j in range(i):
                 lettres[j] = 'r'
 
+            possibilite_suivante.fini = False
             return lettres
         
         else : 
