@@ -1,4 +1,4 @@
-print(" partie 1 version 2 ")
+print(" partie 1 version 4 ")
 
 def extraire_input(input):
     with open(input, "r") as f:
@@ -25,32 +25,70 @@ def possibilite_suivante(lettres):
     #possibilite_suivante sert à enumerer en base 6 essentiellement
     # ordre = roygbv
     dico = {'r':0, 'o':1, 'y':2, 'g':3, 'b':4, 'v':5}
-    for i in range(len(lettres)-1):
+    inverse_dico = 'roygvb'
+    for i in range(len(lettres)):
         if lettres[i] != 'v':
             valeur_lettre = dico[lettres[i]]
-            lettres[i] =dico[valeur_lettre + 1]
-            for j in range(i-1):
+            lettres[i] = inverse_dico[valeur_lettre+1]
+            for j in range(i):
                 lettres[j] = 'r'
             return lettres
+
+    possibilite_suivante.fini = True
+    return lettres
     
-def check_possibilites(proposition,sequence):
-    proposition_brute = proposition
+def completer_verifier_proposition(proposition_brute,sequence):
+    # Pour une proposition donnee avec des ? , on va tester toutes les possibilites de remplacement des ? par les lettres r,o,y,g,b,v
+ 
+    # On commence par identifier les indices des ? dans la proposition brute
     indices_point_int = []
     for i in range(len(sequence)):
         if sequence[i] == '?':
             indices_point_int.append(i)
 
-    #
+    nb_pts_int = len(indices_point_int)
+    lettres = ['r']*nb_pts_int
+    flag = True 
+    while flag:
 
+        #sachant lettres, on fabrique une proposition
+        proposition = list(proposition_brute)
+        for i in range(nb_pts_int):
+            proposition[indices_point_int[i]] = lettres[i]
+
+        #si elle fonctionne, on la garde et on sort de la boucle
+        if check_validite(proposition, sequence):
+            completer_verifier_proposition.candidat_trouve = True
+            completer_verifier_proposition.proposition = proposition
+            return True
+
+        #sinon on passe à la suivante
+        lettres = possibilite_suivante(lettres)
+
+        # Si on a épuisé toutes les possibilités, on sort de la boucle
+        if possibilite_suivante.fini:
+            flag = False
+
+    completer_verifier_proposition.candidat_trouve = False
+    completer_verifier_proposition.proposition = None
+        
+    
 def tester_une_ligne(sequence, debug = False):
     proposition = sequence[0]
     indice = 1
-    while indice < len(sequence): 
-        check_possibilites(proposition)
-        if check_validite.candidat_trouve :
-            proposition = check_validite.proposition
+    flag = True
+    while indice < len(sequence) and flag: 
+
+        #Si on trouve une proposition qui fonctionne en remplaçant les ? par des lettres, on la garde et on sort de la boucle
+        completer_verifier_proposition(proposition, sequence)
+        if completer_verifier_proposition.candidat_trouve :
+            proposition = completer_verifier_proposition.proposition
+            flag = False
         else :
+
+        # Sinon on ajoute la lettre suivante de la sequence à la proposition et on continue
             indice += 1
+            proposition += sequence[indice]
 
     tester_une_ligne.cout  = indice
     tester_une_ligne.proposition = proposition
