@@ -1,6 +1,7 @@
-print(" partie 1 version 6")
-def debug_gen(bool):
+print(" partie 1 version 7")
+def debug_gen(bool, suivant = False):
     debug_gen.bool = bool
+    debug_gen.suivant = suivant
 
 def extraire_input(input):
     with open(input, "r") as f:
@@ -28,13 +29,29 @@ def possibilite_suivante(lettres):
     # ordre = roygbv
     dico = {'r':0, 'o':1, 'y':2, 'g':3, 'b':4, 'v':5}
     inverse_dico = 'roygvb'
-    for i in range(len(lettres)):
+    i = 0
+    while i < (len(lettres)):
+
+        if debug_gen.suivant :
+            print("lettre actuelle : " , lettres[i]  )
+
         if lettres[i] != 'v':
             valeur_lettre = dico[lettres[i]]
+            if debug_gen.suivant: 
+                print("valeur lettre : ", valeur_lettre)
             lettres[i] = inverse_dico[valeur_lettre+1]
+
+            if debug_gen.suivant :
+                print("nouvelle lettre : " , lettres[i]  )
+                print("on renvoie donc la version incrémentée")
+
             for j in range(i):
                 lettres[j] = 'r'
+
             return lettres
+        
+        else : 
+            i+=1
 
     possibilite_suivante.fini = True
     return lettres
