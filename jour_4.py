@@ -1,3 +1,5 @@
+print(" partie 1 version 2 ")
+
 def extraire_input(input):
     with open(input, "r") as f:
         return f.read().splitlines()
