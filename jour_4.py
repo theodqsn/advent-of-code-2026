@@ -1,4 +1,4 @@
-print(" partie 1 version 7")
+print(" partie 1 version 8")
 def debug_gen(bool, suivant = False):
     debug_gen.bool = bool
     debug_gen.suivant = suivant
