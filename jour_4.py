@@ -28,7 +28,7 @@ def possibilite_suivante(lettres):
     #possibilite_suivante sert à enumerer en base 6 essentiellement
     # ordre = roygbv
     dico = {'r':0, 'o':1, 'y':2, 'g':3, 'b':4, 'v':5}
-    inverse_dico = 'roygvb'
+    inverse_dico = 'roygbv'
     i = 0
     while i < (len(lettres)):
 
