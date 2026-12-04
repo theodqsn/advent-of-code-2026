@@ -1,5 +1,6 @@
 print(" partie 1 version 6")
-debug_general = False
+def debug_gen(bool):
+    debug_gen.bool = bool
 
 def extraire_input(input):
     with open(input, "r") as f:
@@ -50,37 +51,58 @@ def completer_verifier_proposition(proposition_brute,sequence):
     nb_pts_int = len(indices_point_int)
     lettres = ['r']*nb_pts_int
     flag = True 
+
+    if debug_gen.bool :
+        print("on entre dans la boucle d'esseyage de remplaçage des ? par des lettres")
+
     while flag:
 
         #sachant lettres, on fabrique une proposition
         proposition = list(proposition_brute)
-        if debug_general:
+        if debug_gen.bool:
                 print("proposition brute ", proposition_brute )
                 print("indice points ",indices_point_int)
 
-        print('lettres ', lettres)
+
         for i in range(nb_pts_int):
             proposition[indices_point_int[i]] = lettres[i]
-        print('proposition ', proposition)
+
+        if debug_gen.bool:
+            print('proposition ', proposition)
+            print('lettres ', lettres)
 
         #si elle fonctionne, on la garde et on sort de la boucle
         if check_validite(proposition, sequence):
+            if debug_gen.bool:
+                print("on a trouvé une solution")
+                print("proposition solution :", proposition)
+                print("sequence solution : ", sequence)
             completer_verifier_proposition.candidat_trouve = True
             completer_verifier_proposition.proposition = proposition
             return True
 
         #sinon on passe à la suivante
+        if debug_gen.bool : 
+            print("la solution d'avant n'avait pas marché")
+            print("anciennes lettres : ", lettres)
+
         lettres = possibilite_suivante(lettres)
 
+        if debug_gen.bool :
+            print("nouvelles lettres : ", lettres)
+
+        
         # Si on a épuisé toutes les possibilités, on sort de la boucle
         if possibilite_suivante.fini:
+            if debug_gen.bool :
+                print("on a essayé toutes les possibilités, on sort de la boucle  d'esseyage de remplaçage des ? par des lettres")
             flag = False
 
     completer_verifier_proposition.candidat_trouve = False
     completer_verifier_proposition.proposition = None
         
     
-def tester_une_ligne(sequence, debug = False):
+def tester_une_ligne(sequence):
     proposition = sequence[0]
     indice = 1
     flag = True
