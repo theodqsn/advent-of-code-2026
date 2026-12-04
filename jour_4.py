@@ -1,6 +1,6 @@
 def extraire_input(input):
     with open(input, "r") as f:
-        return f.readlines()
+        return f.read().splitlines()
 
 def egalite(seq1, seq2):
     flag = True
