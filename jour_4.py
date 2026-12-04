@@ -1,5 +1,5 @@
 print(" partie 1 version 6")
-debug_general = True
+debug_general = False
 
 def extraire_input(input):
     with open(input, "r") as f:
@@ -58,9 +58,10 @@ def completer_verifier_proposition(proposition_brute,sequence):
                 print("proposition brute ", proposition_brute )
                 print("indice points ",indices_point_int)
 
+        print('lettres ', lettres)
         for i in range(nb_pts_int):
             proposition[indices_point_int[i]] = lettres[i]
-
+        print('proposition ', proposition)
 
         #si elle fonctionne, on la garde et on sort de la boucle
         if check_validite(proposition, sequence):
