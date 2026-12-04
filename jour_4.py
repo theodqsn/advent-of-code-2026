@@ -1,4 +1,5 @@
-print(" partie 1 version 4 ")
+print(" partie 1 version 5")
+debug_general = True
 
 def extraire_input(input):
     with open(input, "r") as f:
@@ -42,8 +43,8 @@ def completer_verifier_proposition(proposition_brute,sequence):
  
     # On commence par identifier les indices des ? dans la proposition brute
     indices_point_int = []
-    for i in range(len(sequence)):
-        if sequence[i] == '?':
+    for i in range(len(proposition_brute)):
+        if proposition_brute[i] == '?':
             indices_point_int.append(i)
 
     nb_pts_int = len(indices_point_int)
@@ -53,8 +54,13 @@ def completer_verifier_proposition(proposition_brute,sequence):
 
         #sachant lettres, on fabrique une proposition
         proposition = list(proposition_brute)
+        if debug_general:
+                print("proposition brute ", proposition_brute )
+                print("indice points ",indices_point_int)
+
         for i in range(nb_pts_int):
             proposition[indices_point_int[i]] = lettres[i]
+
 
         #si elle fonctionne, on la garde et on sort de la boucle
         if check_validite(proposition, sequence):
