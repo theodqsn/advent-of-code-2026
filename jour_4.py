@@ -93,8 +93,8 @@ def tester_une_ligne(sequence, debug = False):
         else :
 
         # Sinon on ajoute la lettre suivante de la sequence à la proposition et on continue
-            indice += 1
             proposition += sequence[indice]
+            indice+=1
 
     tester_une_ligne.cout  = indice
     tester_une_ligne.proposition = proposition
