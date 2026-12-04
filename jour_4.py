@@ -20,12 +20,29 @@ def check_validite(proposition, sequence):
         generalisation_proposition.append(proposition[i % len(proposition)])
     return egalite(generalisation_proposition, sequence)
 
-def tester_une_ligne(sequence):
+def tester_une_ligne(sequence, debug = False):
     proposition = sequence[0]
     indice = 1
     while not check_validite(proposition, sequence):
+        if debug:
+            print("proposition : ", proposition)
         if indice >= len(sequence):
             return False
         proposition += sequence[indice]
         indice += 1
+
+    tester_une_ligne.cout  = indice
+    tester_une_ligne.proposition = proposition
     return True
+
+def main(input):
+    cout_total = 0
+    indice = 0
+    for sequence in input : 
+        if tester_une_ligne(sequence) :
+            cout_total += tester_une_ligne.cout
+        else : 
+            print("impossible de trouver une sequence convenable pour la ligne : ", indice)
+            print("la sequence est : ", sequence)
+        indice += 1
+    return cout_total
