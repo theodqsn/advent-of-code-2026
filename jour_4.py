@@ -1,4 +1,4 @@
-print(" partie 2 version 2")
+print(" partie 2 version 3")
 def debug_gen(bool=False, suivant = False, test_hypotheses = False):
     debug_gen.bool = bool
     debug_gen.suivant = suivant
@@ -179,8 +179,11 @@ def test_hypotheses(longueur, sequence) :
 
         if car == '?':
 
+            on_a_trouve = False
+
             if debug_gen.test_hypotheses :
                 print("c'est un ?, on essaie de remplacer : ")
+
             for car_altern in 'roygbv' :
 
                 if debug_gen.test_hypotheses:
@@ -190,6 +193,7 @@ def test_hypotheses(longueur, sequence) :
 
                     #proposition_brute[indice] = car_altern
                     proposition_brute = proposition_brute[0:indice] + car_altern + proposition_brute[indice + 1:]
+                    on_a_trouve = True
 
                     if debug_gen.test_hypotheses :
                         print("ça a fonctionné ")
@@ -200,9 +204,14 @@ def test_hypotheses(longueur, sequence) :
                 if debug_gen.test_hypotheses:
                     print("ça n'a pas fonctionné")
             
-            if debug_gen.test_hypotheses :
-                print("pour le caractère : ", indice, " où on a un ?, on n'a pas trouvé de remplacement satisfaisant")
-            return False
+            if not on_a_trouve :
+                if debug_gen.test_hypotheses :
+                    print("pour le caractère : ", indice, " où on a un ?, on n'a pas trouvé de remplacement satisfaisant")
+                return False
+            else :
+                if debug_gen.test_hypotheses :
+                    print('on peut passer au caractère suivant')
+
 
         else :
             if debug_gen.test_hypotheses:
