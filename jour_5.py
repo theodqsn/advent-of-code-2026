@@ -1,4 +1,4 @@
-print('partie 1 version 2')
+print('partie 2 version 1')
 
 import numpy as np
 
@@ -118,5 +118,54 @@ def main_1(input):
 
     return(np.sum(resultat_net))
 
+def main_2(input) :
 
+    # On utilise la pile pour l'ordre d'exploration
+    pile = []
+    # On l'initialise :
+    for bouton in input :
+        pile.append({'valeur' : 0 , 'bouton' : bouton})
 
+    # On utilise le set pour savoir ce qu'on a déjà exploré comme valeurs
+    set = {}
+    #On l'initialise :
+    set.add(0)
+
+    print_debug('main_2', {0 : 'pile initiale : ', 1 : pile, 2 : 'set initiale : ', 3 : set})
+
+    while len(pile) != 0 :
+
+        calcul_suivant = pile.pop()
+        ancienne_valeur = calcul_suivant['valeur']
+        bouton = calcul_suivant['bouton']
+        nouvelle_valeur = interpreteur(bouton, ancienne_valeur)
+
+        print_debug('main_2', {0 : 'ancienne valeur:', 1 : ancienne_valeur, 2: 'bouton:', 3 : bouton, 4 :'nouvelle valeur : ', 5 : nouvelle_valeur})
+
+        if nouvelle_valeur not in set :
+            print_debug('main_2', {0: 'on n\'a pas encore déjà exploré cette valeur'})
+
+            if nouvelle_valeur < 10000 :
+                print_debug('main_2', {0 : 'on a bien ', 1 : nouvelle_valeur, 2 :'<10000'})
+                print_debug('main_2', {0 :'on ajoute les couples nouvelle valeur / bouton à la pile'})
+
+                # On met à jour la pile et le set
+                for bouton in input :
+                    pile.append({'valeur': nouvelle_valeur, 'bouton' : bouton})
+                set.add(nouvelle_valeur)
+
+            else :
+                print_debug('main_2', {0 : 'cependant, ', 1 : nouvelle_valeur, 2 :'>=10000'})
+
+        else :
+            print_debug('main_2', {0 :'nouvelle valeur dejà traitée, on ne fait rien'})
+
+        print_debug('main_2', {0 : 'Taille de la pile : ', 1 : len(pile)})
+
+    compteur = 0
+    for element in set :
+        compteur += element
+
+    main_2.set = set
+
+    return(compteur)
