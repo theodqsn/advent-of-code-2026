@@ -116,7 +116,7 @@ def main_1(input):
     main_1.resultats_net = resultat_net
     main_1.full_resultats = valeurs_arrivees_possibles
 
-    return(len(resultat_net))
+    return(np.sum(resultat_net))
 
 
 
