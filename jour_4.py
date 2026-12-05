@@ -1,4 +1,4 @@
-print(" partie 2 version 1")
+print(" partie 2 version 2")
 def debug_gen(bool=False, suivant = False, test_hypotheses = False):
     debug_gen.bool = bool
     debug_gen.suivant = suivant
@@ -188,7 +188,8 @@ def test_hypotheses(longueur, sequence) :
 
                 if not check_contradiction(indice,car_altern,longueur,sequence ) :
 
-                    proposition_brute[indice] = car_altern
+                    #proposition_brute[indice] = car_altern
+                    proposition_brute = proposition_brute[0:indice] + car_altern + proposition_brute[indice + 1:]
 
                     if debug_gen.test_hypotheses :
                         print("ça a fonctionné ")
