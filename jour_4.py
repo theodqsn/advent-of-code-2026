@@ -1,4 +1,4 @@
-print(" partie 2 version 4")
+print(" partie 2 version 5")
 def debug_gen(bool=False, suivant = False, test_hypotheses = False, main_2 = False):
     debug_gen.bool = bool
     debug_gen.suivant = suivant
@@ -235,7 +235,7 @@ def test_hypotheses(longueur, sequence) :
 
 
 def main_2(sequence):
-    for longueur in(1, len(sequence)):
+    for longueur in range(1, len(sequence)):
         if debug_gen.main_2 :
             print("on essaie avec la longueur : ", longueur)
 
