@@ -1,8 +1,9 @@
-print(" partie 2 version 3")
-def debug_gen(bool=False, suivant = False, test_hypotheses = False):
+print(" partie 2 version 4")
+def debug_gen(bool=False, suivant = False, test_hypotheses = False, main_2 = False):
     debug_gen.bool = bool
     debug_gen.suivant = suivant
     debug_gen.test_hypotheses = test_hypotheses
+    debug_gen.main_2 = main_2
 
 def extraire_input(input):
     with open(input, "r") as f:
@@ -235,9 +236,19 @@ def test_hypotheses(longueur, sequence) :
 
 def main_2(sequence):
     for longueur in(1, len(sequence)):
+        if debug_gen.main_2 :
+            print("on essaie avec la longueur : ", longueur)
+
         if test_hypotheses(longueur, sequence) :
+
+            if debug_gen.main_2 :
+                print("on a trouvé une solution")
+
             return(longueur)
 
+        else :
+            if debug_gen.main_2 :
+                        print("on n'a pas toruvé de solution")
 
 
 
