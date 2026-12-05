@@ -87,7 +87,8 @@ def sequenceur(indices, possibilites):
 
 def main_1(input):
     valeur = 0
-    possibilites = input.append('[vide]')
+    possibilites = input
+    possibilites.append('[vide]')
     l = len(possibilites)
     valeurs_arrivees_possibles = []
 
