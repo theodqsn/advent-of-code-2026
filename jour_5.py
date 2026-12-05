@@ -1,4 +1,4 @@
-print('partie 1 version 1')
+print('partie 1 version 2')
 
 import numpy as np
 
