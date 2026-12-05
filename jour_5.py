@@ -97,6 +97,7 @@ def main_1(input):
             for k in range(l):
 
                 sequence  = sequenceur([i,j,k], possibilites)
+                valeur = 0
 
                 print_debug('main_1', {0 : "On essaie la sequence, ", 1: sequence})
 
