@@ -98,13 +98,13 @@ def main_1(input):
 
                 sequence  = sequenceur([i,j,k], possibilites)
 
-                print_debug(main_1, {0 : "On essaie la sequence, ", 1: sequence})
+                print_debug('main_1', {0 : "On essaie la sequence, ", 1: sequence})
 
                 for bouton in sequence :
 
                     valeur = interpreteur(bouton, valeur)
 
-                    print_debug(main_1, {0: bouton, 1 : 'nouvelle valeur : ', 2 : valeur})
+                    print_debug('main_1', {0: bouton, 1 : 'nouvelle valeur : ', 2 : valeur})
 
                 valeurs_arrivees_possibles.append({'valeur' :valeur, 'sequence': sequence})
 
