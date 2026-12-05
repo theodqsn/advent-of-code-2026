@@ -16,7 +16,8 @@ def print_debug(condition, dico_a_print):
 
 def extraire_input(path_input):
     with open(path_input, 'r') as f :
-        f.read().split()
+        input = f.read().split()
+        return input
 
 def interpreteur(bouton, valeur):
     # valeur est un entier 
