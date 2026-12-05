@@ -126,10 +126,8 @@ def main_2(input) :
     for bouton in input :
         pile.append({'valeur' : 0 , 'bouton' : bouton})
 
-    # On utilise le set pour savoir ce qu'on a déjà exploré comme valeurs
-    set = {}
-    #On l'initialise :
-    set.add(0)
+    # On utilise le set pour savoir ce qu'on a déjà exploré comme valeurs, et on l'initialise
+    set = {0}
 
     print_debug('main_2', {0 : 'pile initiale : ', 1 : pile, 2 : 'set initiale : ', 3 : set})
 
