@@ -111,7 +111,7 @@ def main_1(input):
 
     resultats_brut = [ e['valeur'] for e in valeurs_arrivees_possibles]
     resultats_brut_array = np.array(resultats_brut)
-    resultat_net = resultats_brut_array.unique()
+    resultat_net = np.unique(resultats_brut_array)
 
     main_1.resultats_net = resultat_net
     main_1.full_resultats = valeurs_arrivees_possibles
