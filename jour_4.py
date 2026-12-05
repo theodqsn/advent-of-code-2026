@@ -1,7 +1,8 @@
-print(" partie 1 version 9")
-def debug_gen(bool, suivant = False):
+print(" partie 2 version 1")
+def debug_gen(bool=False, suivant = False, test_hypotheses = False):
     debug_gen.bool = bool
     debug_gen.suivant = suivant
+    debug_gen.test_hypotheses = test_hypotheses
 
 def extraire_input(input):
     with open(input, "r") as f:
@@ -152,3 +153,83 @@ def main(input):
             print("la sequence est : ", sequence)
         indice += 1
     return cout_total
+
+def check_contradiction(indice, valeur, longueur, sequence):
+    fixe = valeur
+    for i in range(len(sequence)//longueur) :
+        ind = i*longueur + indice
+        variable = sequence[ind]
+        if variable != fixe and variable != '?':
+            return True
+
+    return False
+
+def test_hypotheses(longueur, sequence) :
+    # On suppose que la chaîne solution fait une longueur fixée. Pour chaque point d'interrogation, on verifie si il y a une contradiction. Si pas de contradiction, on garde.
+    proposition_brute = sequence[0:longueur]
+    if debug_gen.test_hypotheses:
+        print("on test comme hypothèse la longueur : ", longueur)
+        print("ça nous donne une proposition pour l'instant : " ,proposition_brute)
+
+    for indice, car in enumerate(proposition_brute):
+
+        if debug_gen.test_hypotheses :
+            print("On regarde la lettre n° ", indice, " du mot ", proposition_brute)
+            print("c'est ", proposition_brute[indice])
+
+        if car == '?':
+
+            if debug_gen.test_hypotheses :
+                print("c'est un ?, on essaie de remplacer : ")
+            for car_altern in 'roygbv' :
+
+                if debug_gen.test_hypotheses:
+                    print("par ", car_altern)
+
+                if not check_contradiction(indice,car_altern,longueur,sequence ) :
+
+                    proposition_brute[indice] = car_altern
+
+                    if debug_gen.test_hypotheses :
+                        print("ça a fonctionné ")
+                        print("voici la proposition actuelle : ", proposition_brute)
+
+                    break
+
+                if debug_gen.test_hypotheses:
+                    print("ça n'a pas fonctionné")
+            
+            if debug_gen.test_hypotheses :
+                print("pour le caractère : ", indice, " où on a un ?, on n'a pas trouvé de remplacement satisfaisant")
+            return False
+
+        else :
+            if debug_gen.test_hypotheses:
+                print("on check si il y a une contradiction")   
+
+            if not check_contradiction(indice, car, longueur, sequence):
+                if debug_gen.test_hypotheses:
+                    print("il n'y a pas de contradictions, on peut continuer")
+
+            else :
+                if debug_gen.test_hypotheses:
+                    print("il y a une contradiction, cette hypothese ne peut pas fonctionner")
+
+                return(False)
+
+    if debug_gen.test_hypotheses:
+        print("On n'a trouvé aucune contradiction")
+        print("notre proposition finale est ", proposition_brute)
+    return(True)
+
+
+def main_2(sequence):
+    for longueur in(1, len(sequence)):
+        if test_hypotheses(longueur, sequence) :
+            return(longueur)
+
+
+
+
+
+
