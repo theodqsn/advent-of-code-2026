@@ -44,6 +44,7 @@ def interpreteur(bouton, valeur):
                     ajout = b
                 nouvelle_version_string += ajout
             valeur = int(nouvelle_version_string)
+            return(valeur)
 
     # Cas 2 ([*])
     elif bouton[1] == '*' :
