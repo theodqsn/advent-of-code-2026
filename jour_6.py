@@ -387,7 +387,7 @@ def check_matrice(matrice):
 
     pos_rel_2_1 = dilatation*(anciennes_coord_2 - anciennes_coord_1)  
     pos_rel_3_1 = dilatation*(anciennes_coord_3 - anciennes_coord_1)  
-    if np.array_equal(pos_rel_2_1, (nouvelles_coord_2 - nouvelles_coord_1) ) and np.array_equal(pos_rel_3_1 == (nouvelles_coord_3 - nouvelles_coord_1) ):
+    if np.array_equal(pos_rel_2_1, (nouvelles_coord_2 - nouvelles_coord_1) ) and np.array_equal(pos_rel_3_1 , (nouvelles_coord_3 - nouvelles_coord_1) ):
 
         print(f"on a trouvé la bonne orientation")
         print(f'dilatation : {dilatation}')
@@ -404,6 +404,7 @@ def main_2(matrice) :
     for s in ['v', 's'] :
         for r in ['v', 'r', 'rr', 'rrr']:
             sequence = s+r
+            print(f'on essaie la sequence {sequence}')
             nouvelle_matrice = decodeur(matrice, sequence)
 
             if check_matrice(nouvelle_matrice): 
