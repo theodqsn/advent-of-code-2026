@@ -241,7 +241,7 @@ def completer_trous(graph, matrice_graph, set_visites):
 
                 print_debug('completer_trous', [f'on essaie {sommet} ' ])
 
-                if coord_calculables(sommet, graph, set_visites, matrice_graph) and sommet not in set_visites:
+                if sommet not in set_visites and coord_calculables(sommet, graph, set_visites, matrice_graph) :
                     coord = coord_calculables.coordonnees 
                     dico = {'sommet' : sommet, 'coordonnees' : coord}
                     pile.append(dico)
