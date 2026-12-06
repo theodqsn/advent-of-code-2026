@@ -162,6 +162,12 @@ def coord_calculables(sommet, graph, set_visites, matrice_graph):
     x_1, y_1 = coord_voisin_1
     x_2, y_2 = coord_voisin_2
 
+    if x_1 == x_2 or y_1 == y_2 :
+        nouvelles_coord = [int(0.5*x_1+ 0.5*x_2),int(0.5*y_1 + 0.5*y_2)]
+        coord_calculables.coordonnees = nouvelles_coord
+        print_debug('coord_calculables', [f'on est dans le cas milieu, voisin 1 : {coord_voisin_1}, {voisin_1}, voisin 2 : {coord_voisin_2}, {voisin_2}'])
+        return True
+
     if matrice_graph[x_1][y_2] is None and matrice_graph[x_2][y_1] is None:
 
         print_debug('coord_calculables', [f' il est impossible de décider, deux emplacements sont possibes'])
@@ -172,6 +178,9 @@ def coord_calculables(sommet, graph, set_visites, matrice_graph):
 
         print_debug('coord_calculables', [f' bizarre, les deux emplacements sont déjà pris. On a mal géré le set_visites'])
         coord_calculables.coordonnees = None
+        print(f'voisin 1 : {coord_voisin_1}, {voisin_1}')
+        print(f'voisin 2 : {coord_voisin_2}, {voisin_2}')
+        raise Exception("on s'arrête donc")
         return(False)
 
     elif matrice_graph[x_1][y_2] is None and matrice_graph[x_2][y_1] is not None:
