@@ -341,7 +341,7 @@ def rotation(matrice):
     nouvelle_matrice = [ [None for i in range(longueur)] for j in range(longueur)]
     for x in range(longueur):
         for y in range(longueur):
-            nouvelle_matrice[longueur-y-1, x] = matrice[x,y]
+            nouvelle_matrice[longueur-y-1][ x] = matrice[x][y]
 
     return(nouvelle_matrice)
 
@@ -350,7 +350,7 @@ def symetrie(matrice):
     nouvelle_matrice = [ [None for i in range(longueur)] for j in range(longueur)]
     for x in range(longueur):
         for y in range(longueur):
-            nouvelle_matrice[longueur-x-1, longueur-y-1] = matrice[x,y]
+            nouvelle_matrice[longueur-x-1][ longueur-y-1] = matrice[x][y]
     return(nouvelle_matrice)
 
 def decodeur(matrice, sequence) :
