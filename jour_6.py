@@ -373,11 +373,15 @@ def check_matrice(matrice):
     for i,e in enumerate(matrice):
         for j,f in enumerate(e):
             if f =='1':
+                
                 anciennes_coord_1 = np.array([i,j])
+                print(f'on a trouvé 1 à {anciennes_coord_1}')
             if f =='2':
                 anciennes_coord_2 = np.array([i,j])
+                print(f'on a trouvé 2 à {anciennes_coord_2}')
             if f =='3':
                 anciennes_coord_3 = np.array([i,j])
+                print(f'on a trouvé 3 à {anciennes_coord_3}')
 
     dilatation = np.linalg.norm(nouvelles_coord_1 - nouvelles_coord_2) / np.linalg.norm(anciennes_coord_1 - anciennes_coord_2)
 
