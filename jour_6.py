@@ -58,6 +58,8 @@ def elargir_input(input):
                 if not in_liste(sommet, dico[voisin]):
                     dico[voisin].append(sommet)
 
+    return(dico)
+
 # On fait ensuite un algo de parcourt de graphe :
 #  on commence à un coin (degré 2), qu'on choisit en haut à gauche par convention
 # On parcourt un bord (degré 3), on dit que c'est dans le sens trigo
