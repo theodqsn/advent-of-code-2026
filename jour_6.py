@@ -156,6 +156,9 @@ def coord_calculables(sommet, graph, set_visites, matrice_graph):
                 coord_voisin_1 = [i,j]
             if f == voisin_2 :
                 coord_voisin_2 = [i,j]
+
+    print_debug('coord_calculables', [f'on a trouvé les coordonnées des voisins, {coord_voisin_1} et {coord_voisin_2}'])
+    
     x_1, y_1 = coord_voisin_1
     x_2, y_2 = coord_voisin_2
 
@@ -218,12 +221,21 @@ def completer_trous(graph, matrice_graph, set_visites):
         if len(pile) == 0 :
 
             # On doit reremplir la pile
+            print_debug('completer_trous', [f'on reremplie la pile'])
             for sommet in deg_eff_2.keys():
+
+                print_debug('completer_trous', [f'on essaie {sommet} ' ])
 
                 if coord_calculables(sommet, graph, set_visites, matrice_graph):
                     coord = coord_calculables.coordonnees 
-                    dico = {'sommenet' : sommet, 'coordonnees' : coord}
+                    dico = {'sommet' : sommet, 'coordonnees' : coord}
                     pile.append(dico)
+
+                    print_debug('completer_trous', [f'concluant'])
+
+                else :
+
+                    print_debug('completer_trous', [f'pas concluant'])
 
 
         else :
