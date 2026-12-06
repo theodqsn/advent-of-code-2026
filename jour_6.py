@@ -207,7 +207,7 @@ def completer_trous(graph, matrice_graph, set_visites):
     completer_trous.deg_eff_2_init = copy.deepcopy(deg_eff_2)
     print_debug('completer_trous', ['on a fini d\'initialiser deg eff. On peut le récuperer à completer_trou.deg_eff_init (idem deg_eff_2_init)'])
 
-    while not len(graph.keys) == len({set_visites}) :
+    while not len(graph.keys) == len(set_visites) :
 
         if len(pile) == 0 :
 
