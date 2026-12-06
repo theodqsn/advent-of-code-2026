@@ -404,7 +404,7 @@ def main_2(matrice) :
     for s in ['v', 's'] :
         for r in ['v', 'r', 'rr', 'rrr']:
             sequence = s+r
-            nouvelle_matrice = decodeur(sequence, matrice)
+            nouvelle_matrice = decodeur(matrice, sequence)
 
             if check_matrice(nouvelle_matrice): 
                 print(f'on a trouvé, pour la sequence {sequence}')
