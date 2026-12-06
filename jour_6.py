@@ -150,8 +150,14 @@ def coord_calculables(sommet, graph, set_visites, matrice_graph):
             break
 
     voisin_1, voisin_2 = liste_voisins_visites[0], liste_voisins_visites[1]
-    x_1, y_1 = voisin_1
-    x_2, y_2 = voisin_2
+    for i, e in enumerate(matrice_graph):
+        for j,f in enumerate(e):
+            if f == voisin_1:
+                coord_voisin_1 = [i,j]
+            if f == voisin_2 :
+                coord_voisin_2 = [i,j]
+    x_1, y_1 = coord_voisin_1
+    x_2, y_2 = coord_voisin_2
 
     if matrice_graph[x_1][y_2] is None and matrice_graph[x_2][y_1] is None:
 
