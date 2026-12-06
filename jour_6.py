@@ -1,4 +1,4 @@
-print(partie 1 version 1)
+print('partie 1 version 1')
 
 def debug(liste_conditions):
     for nom in liste_conditions :
