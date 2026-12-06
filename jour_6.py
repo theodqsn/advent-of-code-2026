@@ -178,6 +178,7 @@ def coord_calculables(sommet, graph, set_visites, matrice_graph):
 
         print_debug('coord_calculables', [f' bizarre, les deux emplacements sont déjà pris. On a mal géré le set_visites'])
         coord_calculables.coordonnees = None
+        coord_calculables.matrice_graph = matrice_graph
         print(f'voisin 1 : {coord_voisin_1}, {voisin_1}')
         print(f'voisin 2 : {coord_voisin_2}, {voisin_2}')
         raise Exception("on s'arrête donc")
