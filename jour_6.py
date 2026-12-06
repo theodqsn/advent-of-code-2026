@@ -16,7 +16,7 @@ def extraire_input(path_input):
     input_propre = []    
 
     for ligne in lignes :
-        decoupe = f.split('-')
+        decoupe = ligne.split('-')
         sommet = decoupe[0]
         voisins = decoupe[1]
         liste_voisins = voisins.split(',')
