@@ -418,7 +418,7 @@ def main_2(matrice) :
     for i,e in enumerate(nouvelle_matrice) :
         for j,f in enumerate(e) :
             if f == '2026':
-                anciennes_coord = np.array(i,j)
+                anciennes_coord = np.array([i,j])
                 nouvelles_coord = anciennes_coord*dilatation + translation
                 return(nouvelles_coord)
 
