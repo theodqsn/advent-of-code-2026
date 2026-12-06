@@ -228,6 +228,11 @@ def completer_trous(graph, matrice_graph, set_visites):
 
     while not len(graph.keys()) == len(set_visites) :
 
+        completer_trous.set_visites = set_visites
+        completer_trous.pile = pile
+        completer_trous.deg_eff_2 = deg_eff_2
+        completer_trous.deg_eff = deg_eff
+
         if len(pile) == 0 :
 
             # On doit reremplir la pile
