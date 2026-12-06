@@ -246,7 +246,7 @@ def construire_graph(input_elargi):
     #on utilise un set pour savoir ce qu'on a visite
     set_visites = set()
 
-    nombre_total = len{input_elargi}
+    nombre_total = len(input_elargi)
     print(f'nombre total de sommets : {nombre_total}')
 
     largeur = int(math.sqrt(nombre_total))
