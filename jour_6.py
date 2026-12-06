@@ -1,4 +1,4 @@
-print('partie 1 version 1')
+print('partie 2 version 1')
 
 def debug(liste_conditions):
     for nom in liste_conditions :
@@ -335,3 +335,88 @@ def construire_graph(input_elargi):
     construire_graph.valeur_milieu = matrice_graph[milieu][milieu]
     construire_graph.matrice_graph = matrice_graph
     return(matrice_graph)
+
+def rotation(matrice):
+    longueur = len(matrice)
+    nouvelle_matrice = [ [None for i in range(longueur)] for j in range(longueur)]
+    for x in range(longueur):
+        for y in range(longueur):
+            nouvelle_matrice[longueur-y-1, x] = matrice[x,y]
+
+    return(nouvelle_matrice)
+
+def symetrie(matrice):
+    longueur= len(matrice)
+    nouvelle_matrice = [ [None for i in range(longueur)] for j in range(longueur)]
+    for x in range(longueur):
+        for y in range(longueur):
+            nouvelle_matrice[longueur-x-1, longueur-y-1] = matrice[x,y]
+    return(nouvelle_matrice)
+
+def decodeur(matrice, sequence) :
+    matrice_actuelle = copy.deepcopy(matrice)
+    for car in sequence : 
+        if car == 's' :
+            matrice_actuelle = symetrie(matrice_actuelle)
+
+        if car == 'r' :
+            matrice_actuelle = rotation(matrice_actuelle)
+
+    return(matrice_actuelle)
+
+def check_matrice(matrice):
+    # On commence par calculer dilatation 
+    nouvelles_coord_1 = np.array([47,30])
+    nouvelles_coord_2 = np.array([29,59])
+    nouvelles_coord_3 = np.array([56,35])
+
+    for i,e in enumerate(matrice):
+        for j,f in enumerate(e):
+            if f =='1':
+                anciennes_coord_1 = np.array([i,j])
+            if f =='2':
+                anciennes_coord_2 = np.array([i,j])
+            if f =='3':
+                anciennes_coord_3 = np.array([i,j])
+
+    dilatation = np.linalg.norm(nouvelles_coord_1 - nouvelles_coord_2) / np.linalg.norm(anciennes_coord_1 - anciennes_coord_2)
+
+    pos_rel_2_1 = dilatation*(anciennes_coord_2 - anciennes_coord_1)  
+    pos_rel_3_1 = dilatation*(anciennes_coord_3 - anciennes_coord_1)  
+    if pos_rel_2_1 == (nouvelles_coord_2 - nouvelles_coord_1) and pos_rel_3_1 == (nouvelles_coord_3 - nouvelles_coord_1) :
+
+        print(f"on a trouvé la bonne orientation")
+        print(f'dilatation : {dilatation}')
+        translation = nouvelles_coord_1 - dilatation*anciennes_coord_1
+        print(f'translation: {translation}')
+        check_matrice.dilatation = dilatation
+        check_matrice.translation = translation
+        return True
+
+    return(False)
+
+def main_2(matrice) :
+
+    for s in ['', 's'] :
+        for r in ['', 'r', 'rr', 'rrr']:
+            sequence = s+r
+            nouvelle_matrice = decodeur(sequence, matrice)
+
+            if check_matrice(nouvelle_matrice): 
+                print(f'on a trouvé, pour la sequence {sequence}')
+
+                # point dans nouvelle coord = ancienne_coord*dilatation + translation
+                dilatation = check_matrice.dilatation
+                translation = check_matrice.translation
+                break
+
+    for i,e in enumerate(nouvelle_matrice) :
+        for j,f in enumerate(e) :
+            if f == '2026':
+                anciennes_coord = np.array(i,j)
+                nouvelles_coord = anciennes_coord*dilatation + translation
+                return(nouvelles_coord)
+
+    
+
+
