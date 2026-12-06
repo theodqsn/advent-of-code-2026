@@ -251,6 +251,7 @@ def completer_trous(graph, matrice_graph, set_visites):
                 else :
 
                     print_debug('completer_trous', [f'pas concluant'])
+            print_debug('completer_trous', [f'pile {pile}'])
 
 
         else :
