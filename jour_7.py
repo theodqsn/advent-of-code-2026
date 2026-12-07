@@ -87,7 +87,7 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
     for e in input_propre :
         if e['sommet'] == sommet :
             element = e
-            id = element[id]
+            id = element['id']
             print_debug('ajouter_noeud', [f'on a récupéré un élément correspondant', element])            
     
             # On commence par ajouter le noeud vide. Possible qu'il y soit déjà: 
