@@ -151,6 +151,8 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
                 sommet_externe = element['externe']
                 enfants = [sommet_interne, sommet_externe]
 
+
+
             print_debug('ajouter_noeud', [f'on ajoute ses enfants {enfants} au dico'])
             for enfant in enfants :
                 if not enfant in dico_sommets.keys():
@@ -164,6 +166,7 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
                     bonne_famille = famille
                     break
             
+            bonne_famille.enfants = enfants
             bonne_famille.init_enfants(dico_sommets)
 
             # On ajoute les enfants à la pile (vu que pour l'instant ils sont là mais pas reliés à leurs enfants)
