@@ -179,7 +179,7 @@ def main_1(input_propre) :
 
     while not len(pile) == 0 :
         noeud = pile[-1]
-        print_debug('main_1' ,[f'on essaie le noeud {noeud}']))
+        print_debug('main_1' ,[f'on essaie le noeud {noeud}'])
         if check_valide(noeud, pile):
             pile.pop()
             calcul_coord(noeud, dico_resolus)
