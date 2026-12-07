@@ -128,18 +128,18 @@ def construire_arbre(input_propre):
     pile = ['X']
     dico_sommets = {}
 
-    while len(pile) > 0 :pile
-    sommet_a_ajouter = pile.pop()
-    if sommet_a_ajouter not in visites :
-        visites.add(sommet_a_ajouter)
-        print_debug('construire_arbre', [f'on ajoute le noeud correspondant à {sommet_a_ajouter}'])
-        ajouter_noeud(input_propre,dico_sommets, sommet_a_ajouter, pile )
-        print_debug('construire_arbre', [f'après cet ajout, voici à quoi ressemble la pile : ', f'{pile}'])
-        if len(pile) == 0 :
-            print_debug('construire_arbre', [f'la pile est vide, on a fini de construire l\'arbre'])
-    else :
-        print_debug('construire_arbre', [f'on était déjà tombé sur le sommet {sommet_a_ajouter}'])
-        return(dico_sommets)
+    while len(pile) > 0 :
+        sommet_a_ajouter = pile.pop()
+        if sommet_a_ajouter not in visites :
+            visites.add(sommet_a_ajouter)
+            print_debug('construire_arbre', [f'on ajoute le noeud correspondant à {sommet_a_ajouter}'])
+            ajouter_noeud(input_propre,dico_sommets, sommet_a_ajouter, pile )
+            print_debug('construire_arbre', [f'après cet ajout, voici à quoi ressemble la pile : ', f'{pile}'])
+            if len(pile) == 0 :
+                print_debug('construire_arbre', [f'la pile est vide, on a fini de construire l\'arbre'])
+        else :
+            print_debug('construire_arbre', [f'on était déjà tombé sur le sommet {sommet_a_ajouter}'])
+    return(dico_sommets)
 
 def check_valide(noeud, pile) :
     #si le noeud est calculable, renvoie True. Sinon, ajoute les enfants non valides à la pile et renvoie false
