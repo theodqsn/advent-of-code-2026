@@ -217,7 +217,6 @@ def check_valide(noeud, pile) :
                 if not enfant.valide :
                     tous_valides = False
                     if  not in_liste(enfant, pile) :
-                        print(enfant.sommet)
                         pile.append(enfant) #J'ai peur qu'on ajoute des enfants dont on ne peut pas calculer la validité, et qui nous bloquent
             if tous_valides :
                 noeud.famille_valide = famille
@@ -297,3 +296,66 @@ def main_1(input_propre) :
         compteur+=1
     main_1.dico_resolus = dico_resolus
     
+def transfo_matrice(pile) :
+    matrice = [[0 for i in range(2*len(pile)-1)] for j in range(2*len(pile )-1)]
+    matrice_b = [0 for i in range(2*len(pile)-1) ]
+    dico_position = {}
+    for i, e in enumerate(pile) :
+        dico_position[e.sommet] = i
+    for i in range(len(pile)):
+        noeud = pile[i]
+        # on prend juste la première famille
+        famille = noeud.familles[0]
+        element = famille.element
+
+        if element['commande'] == 'between' :
+            sommet_1 = element['sommet_1']
+            sommet_2 = element['sommet_2']
+            i_1 = dico_position[sommet_1]
+            i_2 = dico_position[sommet_2]
+            ind_x_i = 2*i
+            ind_y_i = 2*i+1
+            ind_x_s1 = 2*i_1
+            ind_y_s1 = 2*i_1+1
+            ind_x_s2 = 2*i_2
+            ind_y_s2 = 2*i_2+1
+            matrice[ind_x_i][ind_x_s1] = 0.5
+            matrice[ind_y_i][ind_y_s1] = 0.5
+            matrice[ind_x_i][ind_x_s2] = 0.5
+            matrice[ind_y_i][ind_y_s2] = 0.5
+
+
+        elif element['commande'] == '+-' :
+            ind_x_i = 2*i
+            ind_y_i = 2*i+1  
+            source = element['source']
+            i_s = dico_position[source]
+            ind_x_s = 2*i_s
+            ind_y_s = 2*i_s + 1
+            matrice[ind_x_i][ind_x_s] =1
+            matrice[ind_y_i][ind_y_s] =1
+            dep = element['deplacement']
+            matrice_b[ind_x_i] = dep[0]
+            matrice_b[ind_y_i] = dep[1]
+
+        elif element['commande'] == 'prolongement':
+            ind_x_i = 2*i
+            ind_y_i = 2*i+1  
+            interne = element['interne']
+            externe = element['externe']
+            i_i = dico_position[interne]
+            i_i_x, i_i_y = 2*i_i, 2*i_i+1
+            i_e = dico_position[externe]
+            i_e_x, i_e_y = 2*i_e , 2*i_e +1 
+            matrice[ind_x_i][i_i_x] = 2
+            matrice[ind_y_i][i_i_y] = 2
+            matrice[ind_x_i][i_e_x] = -1
+            matrice[ind_y_i][i_e_y] = -1
+
+    return(matrice, matrice_b)          
+
+                        
+
+
+
+
