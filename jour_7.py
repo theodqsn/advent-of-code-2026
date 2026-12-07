@@ -295,6 +295,7 @@ def main_1(input_propre) :
     
 def transfo_matrice(pile) :
     matrice = [[0 for i in range(2*len(pile)-1)] for j in range(2*len(pile )-1)]
+    print(len(matrice))
     matrice_b = [0 for i in range(2*len(pile)-1) ]
     dico_position = {}
     for i, e in enumerate(pile) :
