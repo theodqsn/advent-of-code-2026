@@ -65,6 +65,7 @@ class Famille :
         self.valide = False
         self.commande = element['commande']
         self.id = element['id']
+        self.enfants = []
 
     def init_enfants(self,dico_sommets):
         # dico_sommet est de la forme clé : sommet, valeur : Noeud
