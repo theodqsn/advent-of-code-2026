@@ -41,6 +41,7 @@ def extraire_input(path_input):
 
             # Et aussi l'autre sens
             element_inverse = { 'sommet' : sommet, 'commande': '+-', 'deplacement': -coord, 'source': pre }
+            propre.append(element_inverse)
 
     return(propre)
 
