@@ -1,6 +1,7 @@
 import numpy as np
 
 def debug(liste_noms):
+    vars(debug).clear()
     for nom in liste_noms:
         setattr(debug, nom, True)
 
