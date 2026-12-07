@@ -59,6 +59,41 @@ def extraire_input(path_input):
 
     return(propre)
 
+def extraire_input_alt(path_input):
+    propre = []
+    compteur_id = 0
+
+    with open(path_input, 'r') as f :
+        brut = f.read().splitlines()
+    
+    for ligne in brut :
+        pre, post = ligne.split(' is ')
+
+        # cas at
+        if post[0]== 'a':
+            coord_x_str, coord_y_str = (post[3:]).split(',')
+            coord = np.array([float(coord_x_str), float(coord_y_str)])
+            element = {'sommet' : pre, 'commande' : 'at', 'coordonnees' : coord , 'id' : compteur_id}
+            propre.append(element)
+
+        # cas between
+        if post[0] == 'b':
+            _,sommet_1, _, sommet_2 = post.split(' ')
+            element = {'sommet' : pre, 'commande': 'between', 'sommet_1' : sommet_1, 'sommet_2': sommet_2 , 'id' : compteur_id}
+            propre.append(element)
+
+        # cas +-
+        if post[0] == '+' or post[0] == '-':
+            coord_str, _,  sommet = post.split(' ')
+            coord_x_str, coord_y_str = coord_str.split(',')
+            coord  = np.array([float(coord_x_str), float(coord_y_str)]) 
+            element = { 'sommet' : pre, 'commande': '+-', 'deplacement': coord, 'source': sommet , 'id' : compteur_id}
+            propre.append(element)
+
+        compteur_id += 1
+
+    return(propre)
+
 class Famille :
     def __init__(self, element):
         self.sommet = element['sommet']
