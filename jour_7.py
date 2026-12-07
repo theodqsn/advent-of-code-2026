@@ -32,6 +32,12 @@ def extraire_input(path_input):
             element = {'sommet' : pre, 'commande': 'between', 'sommet_1' : sommet_1, 'sommet_2': sommet_2 , 'id' : compteur_id}
             propre.append(element)
 
+            # et aussi les deux inversions
+            compteur_id += 1
+            element = {'sommet': sommet_1, 'commande' : 'prolongement', 'externe' : sommet_2, 'interne': sommet }
+            compteur_id += 1
+            element = {'sommet': sommet_2, 'commande' : 'prolongement', 'externe' : sommet_1, 'interne': sommet }
+
         # cas +-
         if post[0] == '+' or post[0] == '-':
             coord_str, _,  sommet = post.split(' ')
@@ -80,7 +86,6 @@ class Noeud:
         self.valide = False
         self.familles = []
         self.famille_valide =None
-
 
 def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
 
@@ -137,6 +142,11 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
                 sommet_1 = element['sommet_1']
                 sommet_2 = element['sommet_2']
                 enfants= [sommet_1, sommet_2]
+
+            if commande == 'prolongement' :
+                sommet_interne = element['interne']
+                sommet_externe = element['externe']
+                enfants = [sommet_interne, sommet_externe]
 
             print_debug('ajouter_noeud', [f'on ajoute ses enfants {enfants} au dico'])
             for enfant in enfants :
@@ -229,6 +239,15 @@ def calcul_coord(noeud, dico_resolus) :
         coord = coord_source + deplacement 
         noeud.valide = True
         dico_resolus[sommet] = coord
+
+    elif noeud.famille_valide.commande == 'prolongement' :
+        # dans l'ordre, interne externe
+        interne = noeud.famille_valide.enfants[0]
+        externe = noeud.famille_valide.enfants[1]
+        coord_int = dico_resolus[interne]
+        coord_ext = dico_resolus[externe]
+        vecteur = coord_int - coord_ext
+        coord = coord_int + vecteur
 
     print_debug('calcul_coord', [f'on a pu calculer les coordonnées {coord} de {sommet}. On les a ajouté au dico'] )
 
