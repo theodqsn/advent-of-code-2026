@@ -217,6 +217,7 @@ def check_valide(noeud, pile) :
                 if not enfant.valide :
                     tous_valides = False
                     if  not in_liste(enfant, pile) :
+                        print(enfant.sommet)
                         pile.append(enfant) #J'ai peur qu'on ajoute des enfants dont on ne peut pas calculer la validité, et qui nous bloquent
             if tous_valides :
                 noeud.famille_valide = famille
