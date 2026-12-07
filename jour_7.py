@@ -190,13 +190,14 @@ def calcul_coord(noeud, dico_resolus) :
 
 def main_1(input_propre) :
     dico_sommet = construire_arbre(input_propre)
+    print_debug('main_1', ['🪷']*10 )
     racine = dico_sommet['X']
     dico_resolus = {} #on a les sommets, coord
     pile = [racine]
 
     while not len(pile) == 0 :
         noeud = pile[-1]
-        print_debug('main_1' ,[f'on essaie le noeud {noeud}'])
+        print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
         if check_valide(noeud, pile):
             pile.pop()
             calcul_coord(noeud, dico_resolus)
