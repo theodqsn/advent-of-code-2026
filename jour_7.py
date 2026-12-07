@@ -294,9 +294,9 @@ def main_1(input_propre) :
     main_1.dico_resolus = dico_resolus
     
 def transfo_matrice(pile) :
-    matrice = [[0 for i in range(2*len(pile)-1)] for j in range(2*len(pile )-1)]
+    matrice = [[0 for i in range(2*len(pile))] for j in range(2*len(pile ))]
     print(len(matrice))
-    matrice_b = [0 for i in range(2*len(pile)-1) ]
+    matrice_b = [0 for i in range(2*len(pile)) ]
     dico_position = {}
     for i, e in enumerate(pile) :
         dico_position[e.sommet] = i
