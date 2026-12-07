@@ -121,7 +121,7 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
 
 def construire_arbre(input_propre):
 
-    pile = ['SHOVEL']
+    pile = ['X']
     dico_sommets = {}
 
     while len(pile) > 0 :
@@ -176,7 +176,7 @@ def calcul_coord(noeud, dico_resolus) :
 
 def main_1(input_propre) :
     dico_sommet = construire_arbre(input_propre)
-    racine = dico_sommet['SHOVEL']
+    racine = dico_sommet['X']
     dico_resolus = {} #on a les sommets, coord
     pile = [racine]
 
