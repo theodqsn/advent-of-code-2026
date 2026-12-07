@@ -252,12 +252,14 @@ def calcul_coord(noeud, dico_resolus) :
 
     elif noeud.famille_valide.commande == 'prolongement' :
         # dans l'ordre, interne externe
+        sommet = noeud.sommet
         interne = noeud.famille_valide.element['interne']
         externe = noeud.famille_valide.element['externe']
         coord_int = dico_resolus[interne]
         coord_ext = dico_resolus[externe]
         vecteur = coord_int - coord_ext
         coord = coord_int + vecteur
+        dico_resolus[sommet] = coord
 
     print_debug('calcul_coord', [f'on a pu calculer les coordonnées {coord} de {sommet}. On les a ajouté au dico'] )
 
