@@ -271,10 +271,13 @@ def main_1(input_propre) :
     pile = [racine]
     compteur = 0 
 
-    while not len(pile) == 0  and compteur < 100:
+    while not len(pile) == 0:
         liste_sommets = [n.sommet for n in pile]
         print_debug('main_1', [f' 🌹 voici la tête de la pile', liste_sommets])
         print_debug('main_1', [f' 🌹 voici la longueur de la pile', len(liste_sommets)])
+
+        if compteur % 10 == 0:
+            print(compteur)
 
         noeud = pile.pop()
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
