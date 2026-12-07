@@ -74,10 +74,10 @@ class Famille :
             sommet_2 = self.element['sommet_2']
             self.enfants= [dico_sommets[sommet_1], dico_sommets[sommet_2]]
 
-class Noeud:
+class Noeud:   
     def __init__(self, sommet) :
         self.sommet = sommet
-        self.valide
+        self.valide = False
         self.familles = []
         self.famille_valide =None
 
