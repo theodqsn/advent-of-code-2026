@@ -258,6 +258,7 @@ def calcul_coord(noeud, dico_resolus) :
         externe = noeud.famille_valide.element['externe']
         coord_int = dico_resolus[interne]
         coord_ext = dico_resolus[externe]
+        noeud.valide = True
         vecteur = coord_int - coord_ext
         coord = coord_int + vecteur
         dico_resolus[sommet] = coord
@@ -287,7 +288,7 @@ def main_1(input_propre) :
         if check_valide(noeud, pile):
             calcul_coord(noeud, dico_resolus)
             print(f'check valide au tour {compteur}')
-            print(f'on a pu pop {noeud}')
+            print(f'on a pu pop {noeud.sommet}')
             print(len(pile))
         else :
             pile = [noeud]+pile # C'est dégeulasse mais sinon ça bloque
