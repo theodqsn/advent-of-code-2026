@@ -39,6 +39,9 @@ def extraire_input(path_input):
             element = { 'sommet' : pre, 'commande': '+-', 'deplacement': coord, 'source': sommet }
             propre.append(element)
 
+            # Et aussi l'autre sens
+            element_inverse = { 'sommet' : sommet, 'commande': '+-', 'deplacement': -coord, 'source': pre }
+
     return(propre)
 
 class Noeud :
