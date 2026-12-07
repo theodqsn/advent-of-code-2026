@@ -278,10 +278,6 @@ def main_1(input_propre) :
         #print_debug('main_1', [f' 🌹 voici la tête de la pile', liste_sommets])
         print_debug('main_1', [f' 🌹 voici la longueur de la pile', len(liste_sommets)])
 
-        if compteur % 1000 == 0:
-            print(compteur)
-            print(len(pile))
-            main_1.pile = pile
 
         noeud = pile.pop()
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
@@ -294,6 +290,7 @@ def main_1(input_propre) :
             pile = [noeud]+pile # C'est dégeulasse mais sinon ça bloque
             print_debug('main_1' ,[f'on n\'a pas pu calculer de coord ce tour ci, on augmente juste la taille de la pile'])
         compteur+=1
+        main_1.pile= pile
     main_1.dico_resolus = dico_resolus
     
 def transfo_matrice(pile) :
