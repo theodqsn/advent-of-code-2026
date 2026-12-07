@@ -269,10 +269,13 @@ def main_1(input_propre) :
     racine = dico_sommet['X']
     dico_resolus = {} #on a les sommets, coord
     pile = [racine]
+    compteur = 0 
 
-    while not len(pile) == 0 :
+    while not len(pile) == 0  and compteur < 100:
         liste_sommets = [n.sommet for n in pile]
         print_debug('main_1', [f' 🌹 voici la tête de la pile', liste_sommets])
+        print_debug('main_1', [f' 🌹 voici la longueur de la pile', len(liste_sommets)])
+
         noeud = pile.pop()
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
         if check_valide(noeud, pile):
