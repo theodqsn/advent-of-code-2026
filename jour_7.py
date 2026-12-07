@@ -252,8 +252,8 @@ def calcul_coord(noeud, dico_resolus) :
 
     elif noeud.famille_valide.commande == 'prolongement' :
         # dans l'ordre, interne externe
-        interne = noeud.famille_valide.enfants[0]
-        externe = noeud.famille_valide.enfants[1]
+        interne = noeud.famille_valide.element['interne']
+        externe = noeud.famille_valide.element['externe']
         coord_int = dico_resolus[interne]
         coord_ext = dico_resolus[externe]
         vecteur = coord_int - coord_ext
