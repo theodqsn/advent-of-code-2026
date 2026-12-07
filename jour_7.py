@@ -286,6 +286,6 @@ def main_1(input_propre) :
         else :
             pile = [noeud]+pile # C'est dégeulasse mais sinon ça bloque
             print_debug('main_1' ,[f'on n\'a pas pu calculer de coord ce tour ci, on augmente juste la taille de la pile'])
-
+        compteur+=1
     main_1.dico_resolus = dico_resolus
     
