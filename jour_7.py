@@ -240,7 +240,7 @@ def main_1(input_propre) :
     pile = [racine]
 
     while not len(pile) == 0 :
-        print_debug('main_1', [f' 🌹 voici la tête de la pile'][f' {pile}'])
+        print_debug('main_1', [f' 🌹 voici la tête de la pile',f' {pile}'])
         noeud = pile[-1]
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
         if check_valide(noeud, pile):
