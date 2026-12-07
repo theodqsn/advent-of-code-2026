@@ -34,10 +34,10 @@ def extraire_input(path_input):
 
             # et aussi les deux inversions
             compteur_id += 1
-            element = {'sommet': sommet_1, 'commande' : 'prolongement', 'externe' : sommet_2, 'interne': sommet }
+            element = {'sommet': sommet_1, 'commande' : 'prolongement', 'externe' : sommet_2, 'interne': sommet, 'id' :compteur_id }
             propre.append(element)
             compteur_id += 1
-            element = {'sommet': sommet_2, 'commande' : 'prolongement', 'externe' : sommet_1, 'interne': sommet }
+            element = {'sommet': sommet_2, 'commande' : 'prolongement', 'externe' : sommet_1, 'interne': sommet, 'id' : compteur_id }
             propre.append(element)
 
         # cas +-
