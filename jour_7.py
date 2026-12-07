@@ -80,7 +80,7 @@ class Noeud:
         self.valide = False
         self.familles = []
         self.famille_valide =None
-        print('💠')
+
 
 def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
 
@@ -119,7 +119,7 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
                 est_deja_dedans = False
                 noeud = Noeud(sommet)
                 famille = Famille(element)
-                Noeud.familles.append(famille)
+                noeud.familles.append(famille)
                 dico_sommets[sommet] = noeud
                 print_debug('ajouter_noeud', [f'pas déjà présent dans le dico, on l\'ajoute, ainsi que la famille {famille}'] )
 
