@@ -273,7 +273,7 @@ def main_1(input_propre) :
     pile = [racine]
     compteur = 0 
 
-    while not len(pile) == 0 and compteur < 100000:
+    while not len(pile) == 0 and compteur < 10000:
         liste_sommets = [n.sommet for n in pile]
         #print_debug('main_1', [f' 🌹 voici la tête de la pile', liste_sommets])
         print_debug('main_1', [f' 🌹 voici la longueur de la pile', len(liste_sommets)])
@@ -293,7 +293,7 @@ def main_1(input_propre) :
         main_1.pile= pile
     main_1.dico_resolus = dico_resolus
     
-def transfo_matrice(pile) :
+def transfo_matrice(pile, dico_resolus) :
     matrice = [[0 for i in range(2*len(pile))] for j in range(2*len(pile ))]
     print(len(matrice))
     matrice_b = [0 for i in range(2*len(pile)) ]
@@ -307,48 +307,95 @@ def transfo_matrice(pile) :
         element = famille.element
 
         if element['commande'] == 'between' :
-            sommet_1 = element['sommet_1']
-            sommet_2 = element['sommet_2']
-            i_1 = dico_position[sommet_1]
-            i_2 = dico_position[sommet_2]
+
             ind_x_i = 2*i
             ind_y_i = 2*i+1
-            ind_x_s1 = 2*i_1
-            ind_y_s1 = 2*i_1+1
-            ind_x_s2 = 2*i_2
-            ind_y_s2 = 2*i_2+1
-            matrice[ind_x_i][ind_x_s1] = 0.5
-            matrice[ind_y_i][ind_y_s1] = 0.5
-            matrice[ind_x_i][ind_x_s2] = 0.5
-            matrice[ind_y_i][ind_y_s2] = 0.5
 
+            if not famille.enfants[0].valide: # soit c des inconnues
+                sommet_1 = element['sommet_1']
+                i_1 = dico_position[sommet_1]
+                ind_x_s1 = 2*i_1
+                ind_y_s1 = 2*i_1+1
+                matrice[ind_x_i][ind_x_s1] = 0.5
+                matrice[ind_y_i][ind_y_s1] = 0.5
+            else :
+                sommet_1 = element['sommet_1'] # soit pas 
+                coord_x_1, coord_y_1 = dico_resolus[sommet_1]
+                matrice_b[ind_x_i] += coord_x_1 / 2
+                matrice_b[ind_y_i] += coord_y_1 / 2
+            
+            if not famille.enfants[1].valide: # soit c des inconnues
+                sommet_2 = element['sommet_2']
+                i_2 = dico_position[sommet_2]
+                ind_x_s2 = 2*i_2
+                ind_y_s2 = 2*i_2+1
+                matrice[ind_x_i][ind_x_s2] = 0.5
+                matrice[ind_y_i][ind_y_s2] = 0.5
+            else :
+                sommet_2 = element['sommet_2'] # soit pas 
+                coord_x_2, coord_y_2 = dico_resolus[sommet_2]
+                matrice_b[ind_x_i] += coord_x_2 / 2
+                matrice_b[ind_y_i] += coord_y_2 / 2
+        
 
         elif element['commande'] == '+-' :
+
             ind_x_i = 2*i
             ind_y_i = 2*i+1  
-            source = element['source']
-            i_s = dico_position[source]
-            ind_x_s = 2*i_s
-            ind_y_s = 2*i_s + 1
-            matrice[ind_x_i][ind_x_s] =1
-            matrice[ind_y_i][ind_y_s] =1
-            dep = element['deplacement']
-            matrice_b[ind_x_i] = dep[0]
-            matrice_b[ind_y_i] = dep[1]
+
+            if not famille.enfants[0].valide: # soit c des inconnues
+                source = element['source']
+                i_s = dico_position[source]
+                ind_x_s = 2*i_s
+                ind_y_s = 2*i_s + 1
+                matrice[ind_x_i][ind_x_s] =1
+                matrice[ind_y_i][ind_y_s] =1
+                dep = element['deplacement']
+                matrice_b[ind_x_i] += dep[0]
+                matrice_b[ind_y_i] += dep[1]
+            else :
+                source = element['source'] # soit pas 
+                coord_x_1, coord_y_1 = dico_resolus[source]
+                matrice_b[ind_x_i] += coord_x_1 
+                matrice_b[ind_y_i] += coord_y_1 
+                dep = element['deplacement']
+                matrice_b[ind_x_i] += dep[0]
+                matrice_b[ind_y_i] += dep[1]
+ 
 
         elif element['commande'] == 'prolongement':
+
             ind_x_i = 2*i
             ind_y_i = 2*i+1  
-            interne = element['interne']
-            externe = element['externe']
-            i_i = dico_position[interne]
-            i_i_x, i_i_y = 2*i_i, 2*i_i+1
-            i_e = dico_position[externe]
-            i_e_x, i_e_y = 2*i_e , 2*i_e +1 
-            matrice[ind_x_i][i_i_x] = 2
-            matrice[ind_y_i][i_i_y] = 2
-            matrice[ind_x_i][i_e_x] = -1
-            matrice[ind_y_i][i_e_y] = -1
+
+            if not famille.enfants[0].valide: # soit c des inconnues
+                interne = element['interne']
+                i_i = dico_position[interne]
+                i_i_x, i_i_y = 2*i_i, 2*i_i+1
+                matrice[ind_x_i][i_i_x] = 2
+                matrice[ind_y_i][i_i_y] = 2
+
+            else :
+                interne = element['interne'] # soit pas 
+                coord_x_1, coord_y_1 = dico_resolus[interne]
+                matrice_b[ind_x_i] += 2*coord_x_1 
+                matrice_b[ind_y_i] += 2*coord_y_1 
+
+            if not famille.enfants[1].valide: # soit c des inconnues
+                externe = element['externe']
+                i_e = dico_position[externe]
+                i_e_x, i_e_y = 2*i_e , 2*i_e +1     
+                matrice[ind_x_i][i_e_x] = -1
+                matrice[ind_y_i][i_e_y] = -1
+
+            else :
+                externe = element['externe'] # soit pas 
+                coord_x_1, coord_y_1 = dico_resolus[externe]
+                matrice_b[ind_x_i] += -coord_x_1 
+                matrice_b[ind_y_i] +=  -coord_y_1 
+
+
+
 
     return(matrice, matrice_b)          
 
