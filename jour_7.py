@@ -240,13 +240,14 @@ def main_1(input_propre) :
     pile = [racine]
 
     while not len(pile) == 0 :
-        print_debug('main_1', [f' 🌹 voici la tête de la pile',f' {pile}'])
-        noeud = pile[-1]
+        liste_sommets = [n.sommet for n in pile]
+        print_debug('main_1', [f' 🌹 voici la tête de la pile', liste_sommets])
+        noeud = pile.pop()
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
         if check_valide(noeud, pile):
-            pile.pop()
             calcul_coord(noeud, dico_resolus)
         else :
+            pile = [noeud]+pile # C'est dégeulasse mais sinon ça bloque
             print_debug('main_1' ,[f'on n\'a pas pu calculer de coord ce tour ci, on augmente juste la taille de la pile'])
 
     main_1.dico_resolus = dico_resolus
