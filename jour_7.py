@@ -285,6 +285,8 @@ def main_1(input_propre) :
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
         if check_valide(noeud, pile):
             calcul_coord(noeud, dico_resolus)
+            print(f'check valide au tour {compteur}')
+            print(len(pile))
         else :
             pile = [noeud]+pile # C'est dégeulasse mais sinon ça bloque
             print_debug('main_1' ,[f'on n\'a pas pu calculer de coord ce tour ci, on augmente juste la taille de la pile'])
