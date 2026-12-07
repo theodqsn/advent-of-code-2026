@@ -83,6 +83,11 @@ class Famille :
             sommet_2 = self.element['sommet_2']
             self.enfants= [dico_sommets[sommet_1], dico_sommets[sommet_2]]
 
+        if self.commande == 'prolongement' :
+            interne = self.element['interne']
+            externe = self.element['externe']
+            self.enfants = [dico_sommets[interne], dico_sommets[externe]]
+
 class Noeud:
     def __init__(self, sommet) :
         self.sommet = sommet
@@ -166,7 +171,6 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
                     bonne_famille = famille
                     break
             
-            bonne_famille.enfants = enfants
             bonne_famille.init_enfants(dico_sommets)
 
             # On ajoute les enfants à la pile (vu que pour l'instant ils sont là mais pas reliés à leurs enfants)
