@@ -166,8 +166,9 @@ def calcul_coord(noeud, dico_resolus) :
     elif noeud.commande == '+-':
         sommet = noeud.sommet
         source = noeud.element['source']
+        coord_source = dico_resolus[source]
         deplacement = noeud.element['deplacement']
-        coord = source + deplacement 
+        coord = coord_source + deplacement 
         noeud.valide = True
         dico_resolus[sommet] = coord
 
