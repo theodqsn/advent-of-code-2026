@@ -139,7 +139,7 @@ def check_valide(noeud, pile) :
         return True
     else :
         tous_valides = True
-        for enfant in noeud.enfant :
+        for enfant in noeud.enfants :
             if not enfant.valide :
                 tous_valides = False
                 pile.append(enfant)
