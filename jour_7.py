@@ -146,7 +146,7 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
             # On relie les enfants au Noeud
             print_debug('ajouter_noeud', [f'Maintenant que ses enfants sont dans le dico on peut les relier au Noeud'])
             # On retrouve la bonne famille : 
-            for famille in dico_sommets[sommet].famillles :
+            for famille in dico_sommets[sommet].familles :
                 if famille.id == id :
                     bonne_famille = famille
                     break
