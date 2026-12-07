@@ -19,7 +19,7 @@ def extraire_input(path_input):
         pre, post = ligne.split(' is ')
 
         # cas at
-        if post[0]== ' a':
+        if post[0]== 'a':
             coord_x_str, coord_y_str = (post[3:]).spilt(',')
             coord = np.array([float(coord_x_str), float(coord_y_str)])
             element = {'sommet' : pre, 'commande' : 'at', 'coordonnees' : coord }
