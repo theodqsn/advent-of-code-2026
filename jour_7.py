@@ -106,13 +106,13 @@ def ajouter_noeud(input_propre, dico_sommets, sommet, pile):
         for e in input_propre :
             if e['sommet'] == enfant :
                 element_enfant = e
-                print_debug('ajouter_noeud', [f'on a trouvé l\'élément de l\'enfant correspondant', element, f'pour l\'enfant {enfant}', f'on l\'ajoute au dico si il y est pas déjà'])
+                print_debug('ajouter_noeud', [f'on a trouvé l\'élément de l\'enfant correspondant', element_enfant, f'pour l\'enfant {enfant}', f'on l\'ajoute au dico si il y est pas déjà'])
                 break
         if not enfant in dico_sommets.keys():
             dico_sommets[enfant] = Noeud(element_enfant)
         
     # On relie les enfants au Noeud
-    print_debug('ajouter_noeud', [f'Maintenant que ses enfants sont dans le dico on peut les reliers au Noeud'])
+    print_debug('ajouter_noeud', [f'Maintenant que ses enfants sont dans le dico on peut les relier au Noeud'])
     (dico_sommets[sommet]).init_enfants(dico_sommets)
 
     # On ajoute les enfants à la pile (vu que pour l'instant ils sont là mais pas reliés à leurs enfants)
@@ -129,11 +129,13 @@ def construire_arbre(input_propre):
         print_debug('construire_arbre', [f'on ajoute le noeud correspondant à {sommet_a_ajouter}'])
         ajouter_noeud(input_propre,dico_sommets, sommet_a_ajouter, pile )
         print_debug('construire_arbre', [f'après cet ajout, voici à quoi ressemble la pile : ', f'{pile}'])
+        if len(pile) == 0 :
+            print_debug('construire_arbre', [f'la pile est vide, on a fini de construire l\'arbre'])
     return(dico_sommets)
 
 def check_valide(noeud, pile) :
     #si le noeud est calculable, renvoie True. Sinon, ajoute les enfants non valides à la pile et renvoie false
-    if noeud.valide :
+    if noeud.valide or len(noeud.enfants) == 0 :
         return True
     else :
         tous_valides = True
