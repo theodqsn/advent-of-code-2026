@@ -279,6 +279,7 @@ def main_1(input_propre) :
         if compteur % 10 == 0:
             print(compteur)
             print(len(pile))
+            main_1.pile = pile
 
         noeud = pile.pop()
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
