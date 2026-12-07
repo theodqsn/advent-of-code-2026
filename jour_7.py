@@ -272,12 +272,12 @@ def main_1(input_propre) :
     pile = [racine]
     compteur = 0 
 
-    while not len(pile) == 0 and compteur < 10000:
+    while not len(pile) == 0 and compteur < 100000:
         liste_sommets = [n.sommet for n in pile]
         #print_debug('main_1', [f' 🌹 voici la tête de la pile', liste_sommets])
         print_debug('main_1', [f' 🌹 voici la longueur de la pile', len(liste_sommets)])
 
-        if compteur % 10 == 0:
+        if compteur % 1000 == 0:
             print(compteur)
             print(len(pile))
             main_1.pile = pile
@@ -287,6 +287,7 @@ def main_1(input_propre) :
         if check_valide(noeud, pile):
             calcul_coord(noeud, dico_resolus)
             print(f'check valide au tour {compteur}')
+            print(f'on a pu pop {noeud}')
             print(len(pile))
         else :
             pile = [noeud]+pile # C'est dégeulasse mais sinon ça bloque
