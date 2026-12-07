@@ -313,7 +313,6 @@ def main_1(input_propre) :
         #print_debug('main_1', [f' 🌹 voici la tête de la pile', liste_sommets])
         print_debug('main_1', [f' 🌹 voici la longueur de la pile', len(liste_sommets)])
 
-
         noeud = pile.pop()
         print_debug('main_1' ,[f'on essaie le noeud {noeud.sommet}'])
         if check_valide(noeud, pile):
@@ -337,6 +336,8 @@ def transfo_matrice(pile, dico_resolus) :
         dico_position[e.sommet] = i
     for i in range(len(pile)):
         noeud = pile[i]
+        if len(noeud.familles) == 0 :
+            break
         # on prend juste la première famille
         famille = noeud.familles[0]
         element = famille.element
