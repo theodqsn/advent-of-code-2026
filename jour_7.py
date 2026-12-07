@@ -141,6 +141,12 @@ def construire_arbre(input_propre):
             print_debug('construire_arbre', [f'on était déjà tombé sur le sommet {sommet_a_ajouter}'])
     return(dico_sommets)
 
+def in_liste(elem, liste):
+    for e in liste :
+        if e == elem :
+            return(True)
+    return(False)
+        
 def check_valide(noeud, pile) :
     #si le noeud est calculable, renvoie True. Sinon, ajoute les enfants non valides à la pile et renvoie false
     if noeud.valide or len(noeud.enfants) == 0 :
@@ -148,7 +154,7 @@ def check_valide(noeud, pile) :
     else :
         tous_valides = True
         for enfant in noeud.enfants :
-            if not enfant.valide :
+            if not enfant.valide and not in_liste(enfant, pile):
                 tous_valides = False
                 pile.append(enfant)
         return(tous_valides)
